@@ -116,7 +116,7 @@ footer{flex-wrap:wrap}
   </svg>
   <div class="intro">
     <h1 aria-label="Wisdom Alawode"></h1>
-    <p>I am a AI and Backend engineer. exploring the world of distributed systems and applied ai</p>
+    <p>I’m an AI and backend engineer exploring distributed systems and applied AI.</p>
     <a class="btn yellow" href="#work">View projects</a> <a class="btn" href="#hire">Hire me</a>
     <p>Tap my name or the dancer. XP: <span id="score">0</span></p>
   </div>
@@ -128,7 +128,7 @@ footer{flex-wrap:wrap}
 
 <section><h2>Inventory</h2><div class="tags" id="skills"></div></section>
 
-<section id="about"><h2>Origin story</h2><p>I wrote my first code at 13, on a phone, because that’s what I had. I’ve since I have developed myself and a backend engineer and data scientist, I have interned as a data scientist at Alusoft Technologies, and AI Backend Engineer at Flyrank AI. These days I’m a student at the University of Ibadan building backends and AI tools. When I’m not coding, I  am diving into the exciting world of anime and essay writing Thinking</a>.</p></section>
+<section id="about"><h2>Origin story</h2><p>I wrote my first code at 13, on a phone, because that’s what I had. Since then I’ve grown into a backend engineer and data scientist, interning as a data scientist at Alusoft Technologies and as an AI backend engineer at Flyrank AI. These days I’m a student at the University of Ibadan building backends and AI tools. When I’m not coding, I’m deep in anime or writing essays at <a href="https://substack.com/@wisdomalawode">What Earth Calls Thinking</a>.</p></section>
 
 <section id="hire" class="panel"><h2>Add me to your team</h2><p>Open to internships and junior roles in backend, applied AI and machine learning.</p>
 <a class="btn" href="mailto:alawodewisdom02@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/wisdomalawode/">LinkedIn</a></section>
@@ -178,7 +178,7 @@ $('levels').innerHTML=projects.map(([name,type,c,text,tags,live,repo],i)=>`
  <div class="info"><h3>${name}</h3><p>${text}</p><div class="tags">${tags.map(t=>`<i>${t}</i>`).join('')}</div>
  <div class="links">${live?`<a class="btn yellow" href="${live}" target="_blank" rel="noopener">Play it</a>`:''}${repo?`<a class="btn" href="${repo}" target="_blank" rel="noopener">Code</a>`:''}</div></div>
 </article>`).join('');
-$('skills').innerHTML=['Python','FastAPI','Node.js','SQL','PostgreSQL','Supabase','LangChain','LangGraph','RAG','React','TypeScript','Three.js'].map(s=>`<i>${s}</i>`).join('');
+$('skills').innerHTML=['Python','TypeScript','JavaScript','SQL','FastAPI','Node.js','React','Next.js','PostgreSQL','Supabase','AWS','Cloudinary','LangChain','LangGraph','RAG','scikit-learn','PyTorch','Three.js','Anime.js','GSAP'].map(s=>`<i>${s}</i>`).join('');
 const extra=[...document.querySelectorAll('.level')].slice(4);
 extra.forEach(c=>c.hidden=true);
 document.getElementById('more').onclick=e=>{
