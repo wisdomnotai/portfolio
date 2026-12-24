@@ -56,7 +56,7 @@ header .btn{margin:6px}
 </head>
 <body>
 <nav>
-  <a class="btn" href="#work">Levels</a>
+  <a class="btn" href="#work">Projects</a>
   <div><button class="btn" id="sound">Sound: off</button> <button class="btn" id="motion">Pause animation</button></div>
 </nav>
 
@@ -82,12 +82,12 @@ header .btn{margin:6px}
   </svg>
   <h1 aria-label="Wisdom Alawode"></h1>
   <p>I build backends and applied AI, and I’m levelling up in distributed systems. Student at the University of Ibadan.</p>
-  <a class="btn yellow" href="#work">Press start</a> <a class="btn" href="#hire">Hire me</a>
+  <a class="btn yellow" href="#work">View projects</a> <a class="btn" href="#hire">Hire me</a>
   <p>Tap my name or the dancer. XP: <span id="score">0</span></p>
 </header>
 
 <main>
-<section id="work"><h2>Select a level</h2><div class="levels" id="levels"></div><p class="more"><button class="btn yellow" id="more" aria-expanded="false">View more levels</button></p></section>
+<section id="work"><h2>Projects</h2><div class="levels" id="levels"></div><p class="more"><button class="btn yellow" id="more" aria-expanded="false">View more projects</button></p></section>
 
 <section><h2>Inventory</h2><div class="tags" id="skills"></div></section>
 
@@ -115,7 +115,7 @@ const projects=[
 const $=id=>document.getElementById(id);
 $('levels').innerHTML=projects.map(([name,type,c,text,tags,live,repo],i)=>`
 <article class="level" style="--c:${c}">
- <div class="bar"><span>Level ${i+1}</span><span>${type}</span></div>
+ <div class="bar"><span>Project ${i+1}</span><span>${type}</span></div>
  <div class="screen">${live&&!live.includes('tinyurl')?`<iframe src="${live}" loading="lazy" title="Preview of ${name}" tabindex="-1"></iframe>`:name}</div>
  <div class="info"><h3>${name}</h3><p>${text}</p><div class="tags">${tags.map(t=>`<i>${t}</i>`).join('')}</div>
  <div class="links">${live?`<a class="btn yellow" href="${live}" target="_blank" rel="noopener">Play it</a>`:''}${repo?`<a class="btn" href="${repo}" target="_blank" rel="noopener">Code</a>`:''}</div></div>
@@ -126,7 +126,7 @@ extra.forEach(c=>c.hidden=true);
 document.getElementById('more').onclick=e=>{
   const open=extra[0].hidden;
   extra.forEach(c=>c.hidden=!open);
-  e.target.textContent=open?'Show fewer levels':'View more levels';
+  e.target.textContent=open?'Show fewer projects':'View more projects';
   e.target.setAttribute('aria-expanded',open);
   if(!open) document.getElementById('work').scrollIntoView();
 };
