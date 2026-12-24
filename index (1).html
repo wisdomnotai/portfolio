@@ -74,6 +74,15 @@ header{flex:1;display:flex;flex-direction:column;justify-content:center;padding-
   .intro p{margin:1svh 0;font-size:1.05rem;line-height:1.4}
   .intro .btn{flex:0 0 100%;width:100%;margin:0 0 10px}
 }
+footer{flex-wrap:wrap}
+.scene{width:100%;height:190px}
+.scene .type{animation:type .25s ease-in-out infinite alternate}
+.scene .wag{transform-origin:262px 130px;animation:wag .3s ease-in-out infinite alternate}
+.scene .code{animation:blink 1.2s steps(2) infinite}
+@keyframes type{to{translate:0 5px}}
+@keyframes wag{from{rotate:-18deg}to{rotate:22deg}}
+@keyframes blink{50%{opacity:.25}}
+.still .scene *{animation-play-state:paused}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -119,12 +128,33 @@ header{flex:1;display:flex;flex-direction:column;justify-content:center;padding-
 
 <section><h2>Inventory</h2><div class="tags" id="skills"></div></section>
 
-<section id="about"><h2>Origin story</h2><p>I started coding at 13, on a phone, with very little to work with. Since then I’ve completed a data science internship at Alusoft Technologies, and I write at <a href="https://substack.com/@wisdomalawode">What Earth Calls Thinking</a>.</p></section>
+<section id="about"><h2>Origin story</h2><p>I wrote my first code at 13, on a phone, because that’s what I had. I’ve since interned in data science at Alusoft Technologies, and these days I’m a student at the University of Ibadan building backends and AI tools. When I’m not coding, I write at <a href="https://substack.com/@wisdomalawode">What Earth Calls Thinking</a>.</p></section>
 
 <section id="hire" class="panel"><h2>Add me to your team</h2><p>Open to internships and junior roles in backend, applied AI and machine learning.</p>
 <a class="btn" href="mailto:alawodewisdom02@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/wisdomalawode/">LinkedIn</a></section>
 </main>
-<footer><a href="https://github.com/wisdomnotai">GitHub</a><a href="https://x.com/wisdomalawode">X</a></footer>
+<footer>
+<svg class="scene" viewBox="0 0 340 170" role="img" aria-label="A cartoon of someone coding while a puppy wags its tail">
+  <g stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M15 160H325"/>
+    <path d="M45 80V130H95M50 130V160M90 130V160"/>
+    <path d="M70 125H112L118 158" stroke-width="11"/>
+    <path d="M55 78Q75 68 88 82L86 125H58Z" fill="#ff8fc7"/>
+    <circle cx="76" cy="48" r="23" fill="#8d5a3b"/>
+    <path d="M52 44Q76 6 100 44Z" fill="#ffd93d"/>
+    <path d="M86 49h1M80 60Q86 65 92 59"/>
+    <path d="M100 110H210M115 110V160M200 110V160"/>
+    <path class="type" d="M76 90L98 108L128 100"/>
+    <path d="M128 104H165L180 58H143Z" fill="#8fd3ff"/>
+    <path class="code" d="M153 72L148 80L153 88M165 72L170 80L165 88"/>
+    <path class="wag" d="M262 130Q288 122 284 100"/>
+    <path d="M232 160Q224 118 248 118Q274 122 264 160Z" fill="#ffb26b"/>
+    <circle cx="236" cy="103" r="21" fill="#ffb26b"/>
+    <path d="M220 90Q204 96 214 116M252 90Q268 96 258 116" stroke-width="9"/>
+    <path d="M229 100h1M243 100h1M232 111Q236 117 242 111"/>
+  </g>
+</svg>
+<a href="https://github.com/wisdomnotai">GitHub</a><a href="https://x.com/wisdomalawode">X</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/animejs@4.0.2/lib/anime.iife.min.js"></script>
 <script>
@@ -219,6 +249,8 @@ $('motion').onclick=()=>{
   $('motion').textContent=moving?'Pause animation':'Resume animation';
 };
 if(!moving) $('motion').textContent='Resume animation';
+document.body.classList.toggle('still',!moving);
+$('motion').addEventListener('click',()=>document.body.classList.toggle('still',!moving));
 </script>
 </body>
 </html>
