@@ -20,7 +20,7 @@ header{text-align:center;padding-top:50px;padding-bottom:60px}
 h1{font-size:clamp(3rem,13vw,8rem);line-height:.95;font-weight:700}
 h1 span{display:inline-block;cursor:pointer;user-select:none}
 header p{max-width:36ch;margin:22px auto;font-size:1.25rem}
-#bot{width:120px;margin:0 auto 16px;display:block;cursor:pointer;shape-rendering:crispEdges}
+#bot{width:min(220px,60vw);margin:0 auto 12px;display:block;cursor:pointer;overflow:visible}
 #score{font-weight:700}
 h2{font-size:2.2rem;margin-bottom:22px}
 .levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:30px}
@@ -39,7 +39,20 @@ section{padding:40px 0}
 .panel .btn{box-shadow:4px 4px 0 #ffd93d;margin:0 8px 10px 0}
 .star{position:fixed;pointer-events:none;font-size:28px;z-index:9}
 footer{display:flex;gap:20px;justify-content:center;padding-bottom:40px}
+.level[hidden]{display:none}
+.more{text-align:center;margin-top:30px}
+.btn{min-height:48px;text-align:center;touch-action:manipulation}
+header .btn{margin:6px}
+@media(max-width:560px){
+  nav{flex-direction:column;align-items:stretch}
+  nav>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  nav .btn{font-size:14px;padding:8px}
+  header .btn,.panel .btn,.more .btn{display:block;width:100%;margin:0 0 14px}
+  .links .btn{flex:1}
+}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <nav>
@@ -49,18 +62,32 @@ footer{display:flex;gap:20px;justify-content:center;padding-bottom:40px}
 
 <header>
   <!-- Add your photo here -->
-  <svg id="bot" viewBox="0 0 12 12" role="img" aria-label="Pixel robot. Tap it.">
-    <path fill="#111" d="M5 0h2v2H5zM2 2h8v6H2zM3 9h6v2H3zM1 9h2v1H1zM9 9h2v1H9zM3 11h2v1H3zM7 11h2v1H7z"/>
-    <path fill="#ffd93d" d="M3 4h2v2H3zM7 4h2v2H7z"/><path fill="#fff" d="M4 7h4v.6H4z"/>
+  <svg id="bot" viewBox="0 0 200 220" role="img" aria-label="A character dancing. Tap to cheer.">
+    <ellipse cx="100" cy="208" rx="58" ry="8" fill="#0002"/>
+    <g stroke="#111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path class="legL" style="transform-origin:90px 140px" d="M90 140L78 170L72 200"/>
+      <path class="legR" style="transform-origin:110px 140px" d="M110 140L122 170L128 200"/>
+      <g class="torso" style="transform-origin:100px 140px">
+        <path class="armL" style="transform-origin:82px 92px" d="M82 92L54 105L42 82"/>
+        <path class="armR" style="transform-origin:118px 92px" d="M118 92L146 105L158 82"/>
+        <path d="M80 92Q100 80 120 92L112 142H88Z" fill="#ff8fc7" stroke-width="5"/>
+        <g class="head" style="transform-origin:100px 82px">
+          <circle cx="100" cy="55" r="27" fill="#8d5a3b" stroke-width="5"/>
+          <path d="M71 52Q100 6 129 52Z" fill="#ffd93d" stroke-width="5"/>
+          <path d="M71 50V66M129 50V66" stroke-width="10"/>
+          <path d="M89 59h1M110 59h1M90 70Q100 78 110 70" stroke-width="4"/>
+        </g>
+      </g>
+    </g>
   </svg>
   <h1 aria-label="Wisdom Alawode"></h1>
   <p>I build backends and applied AI, and I’m levelling up in distributed systems. Student at the University of Ibadan.</p>
   <a class="btn yellow" href="#work">Press start</a> <a class="btn" href="#hire">Hire me</a>
-  <p>Tap my name or the robot. XP: <span id="score">0</span></p>
+  <p>Tap my name or the dancer. XP: <span id="score">0</span></p>
 </header>
 
 <main>
-<section id="work"><h2>Select a level</h2><div class="levels" id="levels"></div></section>
+<section id="work"><h2>Select a level</h2><div class="levels" id="levels"></div><p class="more"><button class="btn yellow" id="more" aria-expanded="false">View more levels</button></p></section>
 
 <section><h2>Inventory</h2><div class="tags" id="skills"></div></section>
 
@@ -94,6 +121,15 @@ $('levels').innerHTML=projects.map(([name,type,c,text,tags,live,repo],i)=>`
  <div class="links">${live?`<a class="btn yellow" href="${live}" target="_blank" rel="noopener">Play it</a>`:''}${repo?`<a class="btn" href="${repo}" target="_blank" rel="noopener">Code</a>`:''}</div></div>
 </article>`).join('');
 $('skills').innerHTML=['Python','FastAPI','Node.js','SQL','PostgreSQL','Supabase','LangChain','LangGraph','RAG','React','TypeScript','Three.js'].map(s=>`<i>${s}</i>`).join('');
+const extra=[...document.querySelectorAll('.level')].slice(4);
+extra.forEach(c=>c.hidden=true);
+document.getElementById('more').onclick=e=>{
+  const open=extra[0].hidden;
+  extra.forEach(c=>c.hidden=!open);
+  e.target.textContent=open?'Show fewer levels':'View more levels';
+  e.target.setAttribute('aria-expanded',open);
+  if(!open) document.getElementById('work').scrollIntoView();
+};
 // shrink each 1200px preview to fit its card
 const fit=new ResizeObserver(list=>list.forEach(e=>e.target.style.setProperty('--s',e.contentRect.width/1200)));
 document.querySelectorAll('.screen').forEach(s=>fit.observe(s));
@@ -105,7 +141,16 @@ let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches, sound=false,
 const move=(t,o)=>A&&moving?A.animate(t,o):null;
 
 move('h1 span',{translateY:[-200,0],rotate:[-25,0],delay:A&&A.stagger(70),duration:1100,ease:'outElastic(1,.5)'});
-if(A&&moving) loops=[A.animate('#bot',{translateY:-14,duration:700,loop:true,alternate:true,ease:'inOutSine'})];
+const beat=(t,o)=>A.animate(t,{duration:420,loop:true,alternate:true,ease:'inOutSine',autoplay:moving,...o});
+if(A) loops=[
+  beat('#bot',{translateY:[0,-12]}),
+  beat('#bot .torso',{rotate:[-9,9]}),
+  beat('#bot .head',{rotate:[12,-12]}),
+  beat('#bot .armL',{rotate:[-35,55]}),
+  beat('#bot .armR',{rotate:[-55,35]}),
+  beat('#bot .legL',{rotate:[0,14]}),
+  beat('#bot .legR',{rotate:[-14,0]})
+];
 
 function blip(freq){
   if(!sound) return;
