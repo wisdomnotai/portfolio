@@ -4,75 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisdom Alawode | Backend and applied AI engineer</title>
-<meta name="description" content="Wisdom Alawode builds backends and applied AI, and is learning distributed systems. Student at the University of Ibadan. Open to internships.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;color-scheme:light}
-body{background:#fff;color:#000;font:17px/1.65 Inter,system-ui,sans-serif;max-width:680px;margin:auto;padding:0 22px}
-a{color:inherit;text-underline-offset:4px}
-nav{display:flex;gap:20px;padding:24px 0}
-header{padding:64px 0 40px}
-h1{font-size:2.2rem;line-height:1.2;margin-bottom:14px}
-h2{font-size:1.2rem;margin-bottom:12px}
-h3{font-size:1rem}
-section{padding:36px 0;border-top:1px solid #000}
-p+p{margin-top:12px}
-article{padding:16px 0}
-article a{margin-right:16px}
-footer{display:flex;flex-wrap:wrap;gap:20px;padding:36px 0;border-top:1px solid #000}
+body{background:#fffdf6 radial-gradient(#0002 1px,transparent 1px) 0 0/22px 22px;color:#111;font:17px/1.55 Fredoka,system-ui,sans-serif;overflow-x:hidden}
+main,header,nav,footer{max-width:1040px;margin:auto;padding:20px}
+a{color:inherit}
+:focus-visible{outline:4px solid #3b5bff;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.btn{display:inline-block;border:3px solid #111;border-radius:14px;background:#fff;color:#111;padding:9px 18px;font:600 16px Fredoka,sans-serif;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #111}
+.btn:active{translate:4px 4px;box-shadow:none}
+.yellow{background:#ffd93d}
+header{text-align:center;padding-top:50px;padding-bottom:60px}
+h1{font-size:clamp(3rem,13vw,8rem);line-height:.95;font-weight:700}
+h1 span{display:inline-block;cursor:pointer;user-select:none}
+header p{max-width:36ch;margin:22px auto;font-size:1.25rem}
+#bot{width:120px;margin:0 auto 16px;display:block;cursor:pointer;shape-rendering:crispEdges}
+#score{font-weight:700}
+h2{font-size:2.2rem;margin-bottom:22px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:30px}
+.level{background:#fff;border:3px solid #111;border-radius:22px;box-shadow:8px 8px 0 #111;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;padding:8px 16px;border-bottom:3px solid #111;font-weight:600;background:var(--c)}
+.screen{aspect-ratio:16/10;border-bottom:3px solid #111;position:relative;overflow:hidden;background:var(--c);display:grid;place-items:center;font-size:2rem;font-weight:700;container-type:inline-size}
+.screen iframe{position:absolute;top:0;left:0;width:1200px;height:750px;border:0;transform-origin:0 0;transform:scale(var(--s,.35));pointer-events:none;background:#fff}
+.info{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.info h3{font-size:1.6rem;line-height:1.1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags i{font-style:normal;font-size:.85rem;border:2px solid #111;border-radius:99px;padding:1px 10px}
+.links{margin-top:auto;display:flex;gap:12px;padding-top:6px}
+section{padding:40px 0}
+.panel{background:#111;color:#fff;border-radius:26px;padding:32px}
+.panel p{margin-bottom:20px;max-width:55ch}
+.panel .btn{box-shadow:4px 4px 0 #ffd93d;margin:0 8px 10px 0}
+.star{position:fixed;pointer-events:none;font-size:28px;z-index:9}
+footer{display:flex;gap:20px;justify-content:center;padding-bottom:40px}
 </style>
 </head>
 <body>
-<nav><a href="#work">Work</a><a href="#about">About</a><a href="#hire">Hire me</a></nav>
+<nav>
+  <a class="btn" href="#work">Levels</a>
+  <div><button class="btn" id="sound">Sound: off</button> <button class="btn" id="motion">Pause animation</button></div>
+</nav>
 
 <header>
   <!-- Add your photo here -->
-  <h1>Wisdom Alawode</h1>
-  <p>Software engineer focused on backend, applied AI and machine learning, and distributed systems. Student at the University of Ibadan.</p>
+  <svg id="bot" viewBox="0 0 12 12" role="img" aria-label="Pixel robot. Tap it.">
+    <path fill="#111" d="M5 0h2v2H5zM2 2h8v6H2zM3 9h6v2H3zM1 9h2v1H1zM9 9h2v1H9zM3 11h2v1H3zM7 11h2v1H7z"/>
+    <path fill="#ffd93d" d="M3 4h2v2H3zM7 4h2v2H7z"/><path fill="#fff" d="M4 7h4v.6H4z"/>
+  </svg>
+  <h1 aria-label="Wisdom Alawode"></h1>
+  <p>I build backends and applied AI, and I’m levelling up in distributed systems. Student at the University of Ibadan.</p>
+  <a class="btn yellow" href="#work">Press start</a> <a class="btn" href="#hire">Hire me</a>
+  <p>Tap my name or the robot. XP: <span id="score">0</span></p>
 </header>
 
 <main>
-<section id="work">
-  <h2>Projects</h2>
-  <div id="projects"></div>
-</section>
+<section id="work"><h2>Select a level</h2><div class="levels" id="levels"></div></section>
 
-<section id="about">
-  <h2>About</h2>
-  <p>I started coding at 13, on a phone, with very little to work with. It taught me to care about constraints and to build things that work.</p>
-  <p>I’ve completed a data science internship at Alusoft Technologies, and I write at <a href="https://substack.com/@wisdomalawode">What Earth Calls Thinking</a>.</p>
-  <p>I work with Python, FastAPI, Node.js, SQL, LangChain, LangGraph, React and TypeScript.</p>
-</section>
+<section><h2>Inventory</h2><div class="tags" id="skills"></div></section>
 
-<section id="hire">
-  <h2>Hire me</h2>
-  <p>I’m open to internships and junior roles. Email <a href="mailto:alawodewisdom02@gmail.com">alawodewisdom02@gmail.com</a>.</p>
-</section>
+<section id="about"><h2>Origin story</h2><p>I started coding at 13, on a phone, with very little to work with. Since then I’ve completed a data science internship at Alusoft Technologies, and I write at <a href="https://substack.com/@wisdomalawode">What Earth Calls Thinking</a>.</p></section>
+
+<section id="hire" class="panel"><h2>Add me to your team</h2><p>Open to internships and junior roles in backend, applied AI and machine learning.</p>
+<a class="btn" href="mailto:alawodewisdom02@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/wisdomalawode/">LinkedIn</a></section>
 </main>
+<footer><a href="https://github.com/wisdomnotai">GitHub</a><a href="https://x.com/wisdomalawode">X</a></footer>
 
-<footer><a href="https://github.com/wisdomnotai">GitHub</a><a href="https://www.linkedin.com/in/wisdomalawode/">LinkedIn</a><a href="https://x.com/wisdomalawode">X</a></footer>
-
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.0.2/lib/anime.iife.min.js"></script>
 <script>
-const gh = 'https://github.com/wisdomnotai/';
-// [type, name, tools, description, code link, live link]
-const projects = [
-  ['play back','pingogames','Next.js, Supabase','Multiplayer party bingo with host-made rooms, server-checked APIs and a leaderboard.',gh+'pingogames','https://pingogames.vercel.app'],
-  ['play','Christmas Village','Three.js, Web Audio','A first-person walk through a snowy 3D village, with carols and shareable greetings.',gh+'christmas-village'],
-  ['back','Onino','FastAPI, SQLAlchemy, JWT','A habit tracking REST API with accounts, daily completions and streaks.',gh+'onino'],
-  ['ai','Miron','mT5, Python','News classification and headline writing in Hausa, Igbo, Yoruba and Pidgin, for the DSN hackathon.',gh+'miron'],
-  ['ai','PolyJail','LLM evaluation','Tests whether language, tone or code-switching changes how consistently models refuse harmful requests.',gh+'polyjail'],
-  ['ai','Sage','AI agents','A research copilot for literature review and source synthesis.',gh+'sage','https://usesage.vercel.app'],
-  ['ai','Serp AI','Applied AI, SEO','Generates headline variants and tests them against search performance data.','', 'https://tinyurl.com/serpai'],
-  ['ai','Loan default prediction','Machine learning','A model that estimates how likely a borrower is to repay.',gh+'TS_Academy_Capstone_Project'],
-  ['play','Pokémon memory game','React, GSAP, PokéAPI','A card memory game with animated, shuffled rounds.',gh+'memory-game']
+const gh='https://github.com/wisdomnotai/';
+// name, type, colour, description, tags, live url, repo
+const projects=[
+['PingoGames','Multiplayer','#ff8fc7','A live party arena: bingo, raffle draws, quiz battles and truth or dare. Hosts open a room, share a code and friends join from any phone, no sign-up.',['Next.js','Supabase','Room codes'],'https://pingogames.vercel.app',gh+'champageravebingo'],
+['Christmas Village','3D world','#8fd3ff','A first-person snowy village rendered in the browser, with synthesised carols, wandering villagers and gift links carried in the URL.',['Three.js','Web Audio','Vite'],'https://christmas-village-sigma-beryl.vercel.app',gh+'christmas-village'],
+['PokeyCard','Memory game','#ffd93d','Never pick the same Pokémon twice. Cards reshuffle after every choice, with creature data pulled from PokéAPI.',['React','GSAP','PokéAPI'],'https://pokeycards.vercel.app/',gh+'memory-game'],
+['Doable','Productivity','#a6f08f','A to-do app with projects, priorities and due dates. It persists to local storage, so there is no account and no server.',['JavaScript','Local storage'],'https://doable-wisdom.vercel.app/',gh+'odot'],
+['MrsResume','Builder','#c9b6ff','A CV builder where you fill in your details, edit them and preview a clean résumé as you go.',['React','Component state'],'https://mrsresume.vercel.app',gh+'mrsresume'],
+['Serp AI','AI tool','#ffb26b','An SEO testing tool that generates headline variants and tests them against search performance data.',['Applied AI','A/B testing'],'https://tinyurl.com/serpai',''],
+['Onino','Backend API','#7fe8d4','A habit tracking REST API with JWT sign-in, daily completion records and streak queries.',['FastAPI','SQLAlchemy','JWT'],'',gh+'onino'],
+['Loan default predictor','ML model','#ff9b9b','A classification model that estimates whether a borrower is likely to repay, to support lending decisions.',['Python','Classification'],'',gh+'TS_Academy_Capstone_Project']
 ];
-document.getElementById('projects').innerHTML = projects.map(([, name, tools, text, code, live]) => `
-  <article>
-    <h3>${name}</h3>
-    <p>${text} Built with ${tools}.</p>
-    ${live ? `<a href="${live}">Visit</a>` : ''}${code ? `<a href="${code}">Code</a>` : ''}
-  </article>`).join('');
+const $=id=>document.getElementById(id);
+$('levels').innerHTML=projects.map(([name,type,c,text,tags,live,repo],i)=>`
+<article class="level" style="--c:${c}">
+ <div class="bar"><span>Level ${i+1}</span><span>${type}</span></div>
+ <div class="screen">${live&&!live.includes('tinyurl')?`<iframe src="${live}" loading="lazy" title="Preview of ${name}" tabindex="-1"></iframe>`:name}</div>
+ <div class="info"><h3>${name}</h3><p>${text}</p><div class="tags">${tags.map(t=>`<i>${t}</i>`).join('')}</div>
+ <div class="links">${live?`<a class="btn yellow" href="${live}" target="_blank" rel="noopener">Play it</a>`:''}${repo?`<a class="btn" href="${repo}" target="_blank" rel="noopener">Code</a>`:''}</div></div>
+</article>`).join('');
+$('skills').innerHTML=['Python','FastAPI','Node.js','SQL','PostgreSQL','Supabase','LangChain','LangGraph','RAG','React','TypeScript','Three.js'].map(s=>`<i>${s}</i>`).join('');
+// shrink each 1200px preview to fit its card
+const fit=new ResizeObserver(list=>list.forEach(e=>e.target.style.setProperty('--s',e.contentRect.width/1200)));
+document.querySelectorAll('.screen').forEach(s=>fit.observe(s));
+
+document.querySelector('h1').innerHTML=['Wisdom','Alawode'].map(w=>`<div aria-hidden="true">${[...w].map(l=>`<span>${l}</span>`).join('')}</div>`).join('');
+
+const A=window.anime;
+let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches, sound=false, audio, xp=0, loops=[];
+const move=(t,o)=>A&&moving?A.animate(t,o):null;
+
+move('h1 span',{translateY:[-200,0],rotate:[-25,0],delay:A&&A.stagger(70),duration:1100,ease:'outElastic(1,.5)'});
+if(A&&moving) loops=[A.animate('#bot',{translateY:-14,duration:700,loop:true,alternate:true,ease:'inOutSine'})];
+
+function blip(freq){
+  if(!sound) return;
+  audio ||= new AudioContext();
+  const o=audio.createOscillator(), g=audio.createGain();
+  o.type='square'; o.frequency.value=freq; g.gain.value=.05;
+  o.connect(g).connect(audio.destination);
+  o.start(); o.stop(audio.currentTime+.09);
+}
+function score(e){
+  $('score').textContent=xp+=10;
+  blip(440+(xp%200)*3);
+  move(e.currentTarget,{scale:[1.35,1],rotate:[12,0],duration:600,ease:'outElastic(1,.4)'});
+  if(!moving||!A) return;
+  for(let i=0;i<8;i++){
+    const s=document.createElement('span');
+    s.className='star'; s.textContent='★'; s.style.color=projects[i][2];
+    s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+    document.body.append(s);
+    A.animate(s,{x:Math.cos(i*.785)*90,y:Math.sin(i*.785)*90,opacity:0,rotate:180,duration:700,onComplete:()=>s.remove()});
+  }
+}
+document.querySelectorAll('h1 span,#bot').forEach(el=>el.addEventListener('click',score));
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('mouseenter',()=>blip(660)));
+
+// cards pop in as you reach them
+const seen=new IntersectionObserver(list=>list.forEach(e=>{
+  if(!e.isIntersecting) return;
+  seen.unobserve(e.target);
+  move(e.target,{translateY:[60,0],scale:[.92,1],duration:700,ease:'outBack'});
+}),{threshold:.15});
+document.querySelectorAll('.level').forEach(c=>seen.observe(c));
+
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent='Sound: '+(sound?'on':'off');blip(880);};
+$('motion').onclick=()=>{
+  moving=!moving;
+  loops.forEach(l=>moving?l.play():l.pause());
+  $('motion').textContent=moving?'Pause animation':'Resume animation';
+};
+if(!moving) $('motion').textContent='Resume animation';
 </script>
 </body>
 </html>
